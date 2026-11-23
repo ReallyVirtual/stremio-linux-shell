@@ -2,7 +2,7 @@
 # stremio-linux-shell PKGBUILD (maintainer yobson). Build: cd pkg/arch && makepkg -si
 pkgname=stremio-linux-shell
 epoch=1
-pkgver=1.2.3.r1
+pkgver=1.2.3.r2
 pkgrel=1
 pkgdesc="A native Linux client for Stremio (ReallyVirtual local-build: DHT IPv4 fix)"
 arch=('x86_64')
