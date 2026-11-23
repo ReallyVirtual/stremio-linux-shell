@@ -18,7 +18,7 @@ conflicts=('stremio')
 source=("$pkgname::git+https://github.com/ReallyVirtual/stremio-linux-shell.git#branch=local-build"
         'stremio.sh')
 sha256sums=('SKIP'
-            '2c92d0aa1d3d7297585e71ce49f92573682d9335190072df3d69d62777633434')
+            'ebaa519b944b4524284b252430dd822f579e0db5b0a52d1decd9c4b0788075b7')
 
 pkgver() {
     cd "$srcdir/$pkgname"
@@ -40,11 +40,19 @@ build() {
 
 package() {
     cd "$srcdir/$pkgname"
+
     install -Dm755 "$srcdir/stremio.sh" "$pkgdir/usr/bin/stremio"
     install -Dm755 "target/release/stremio-linux-shell" "$pkgdir/usr/lib/stremio/stremio"
     install -Dm644 "data/server.js" "$pkgdir/usr/share/stremio/server.js"
+
     install -Dm644 "data/com.stremio.Stremio.desktop" "$pkgdir/usr/share/applications/com.stremio.Stremio.desktop"
     install -Dm644 "data/com.stremio.Stremio.metainfo.xml" "$pkgdir/usr/share/metainfo/com.stremio.Stremio.metainfo.xml"
     install -Dm644 "data/com.stremio.Stremio.gschema.xml" "$pkgdir/usr/share/glib-2.0/schemas/com.stremio.Stremio.gschema.xml"
+    glib-compile-schemas --strict --targetdir="$pkgdir/usr/lib/stremio" "$pkgdir/usr/share/glib-2.0/schemas"
     install -Dm644 "data/icons/com.stremio.Stremio.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/com.stremio.Stremio.svg"
+    install -Dm644 "target/locale/es/LC_MESSAGES/stremio.mo" "$pkgdir/usr/share/locale/es/LC_MESSAGES/stremio.mo"
+    install -Dm644 "target/locale/fr/LC_MESSAGES/stremio.mo" "$pkgdir/usr/share/locale/fr/LC_MESSAGES/stremio.mo"
+
+    sed -i '/^[[:space:]]*DBusActivatable[[:space:]]*=[[:space:]]*true[[:space:]]*$/d' \
+        "$pkgdir/usr/share/applications/com.stremio.Stremio.desktop"
 }
